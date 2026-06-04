@@ -7,7 +7,7 @@ class EffectTest < Minitest::Test
     msg = m.note "C0"
     outp = m.hpf msg, :note, 20
     assert_equal(12, msg.note)
-    assert_equal(nil, outp)
+    assert_nil(outp)
   end
 
   def test_high_pass_note_accept
@@ -23,7 +23,7 @@ class EffectTest < Minitest::Test
     msg = m.note "C4"
     outp = m.lpf msg, :note, 50
     assert_equal(60, msg.note)
-    assert_equal(nil, outp)
+    assert_nil(outp)
   end
 
   def test_low_pass_note_accept
@@ -39,7 +39,7 @@ class EffectTest < Minitest::Test
     msg = m.note "C4"
     outp = m.bpf msg, :note, (20..50)
     assert_equal(60, msg.note)
-    assert_equal(nil, outp)
+    assert_nil(outp)
   end
 
   def test_band_pass_note_accept
@@ -55,7 +55,7 @@ class EffectTest < Minitest::Test
     msg = m.note "C4"
     outp = m.nf msg, :note, (20..70)
     assert_equal(60, msg.note)
-    assert_equal(nil, outp)
+    assert_nil(outp)
   end
 
   def test_notch_note_accept
@@ -71,7 +71,7 @@ class EffectTest < Minitest::Test
     msg = m.note "C4"
     outp = m.f msg, :note, [(20..30), (40..50)]
     assert_equal(60, msg.note)
-    assert_equal(nil, outp)
+    assert_nil(outp)
   end
 
   def test_multiband_note_accept
@@ -87,7 +87,7 @@ class EffectTest < Minitest::Test
     msg = m.note "C4"
     outp = m.mbf msg, :note, [(20..30), (55..65)], :reject => true
     assert_equal(60, msg.note)
-    assert_equal(nil, outp)
+    assert_nil(outp)
   end
 
   def test_multinotch_note_accept
