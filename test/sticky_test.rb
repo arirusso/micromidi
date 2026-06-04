@@ -114,7 +114,7 @@ class StickyTest < Minitest::Test
 
   def test_sysex_node
     m = MicroMIDI.message
-    assert_equal(nil, m.sysex_node)
+    assert_nil(m.sysex_node)
 
     node = m.node 0x41, :model_id => 0x42, :device_id => 0x10
     assert_equal(MIDIMessage::SystemExclusive::Node, node.class)
